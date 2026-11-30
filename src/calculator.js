@@ -38,6 +38,27 @@ function division(a, b) {
   return a / b;
 }
 
+// Módulo (resto da divisão)
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Módulo por zero não é permitido.');
+  }
+  return a % b;
+}
+
+// Exponenciação
+function power(base, exponent) {
+  return Math.pow(base, exponent);
+}
+
+// Raiz quadrada
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Não é possível calcular a raiz quadrada de número negativo.');
+  }
+  return Math.sqrt(n);
+}
+
 // Mapeia os comandos da CLI para as funções
 const operations = {
   add: addition,
@@ -83,4 +104,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { addition, subtraction, multiplication, division, operations };
+module.exports = { addition, subtraction, multiplication, division, modulo, power, squareRoot, operations };
