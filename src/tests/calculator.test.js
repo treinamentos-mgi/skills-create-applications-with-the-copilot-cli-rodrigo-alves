@@ -1,39 +1,39 @@
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { operations } = require('../calculator');
+const { addition, subtraction, multiplication, division } = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'calculator.js');
 const run = (...args) => spawnSync('node', [CLI, ...args], { encoding: 'utf8' });
 
 describe('addition', () => {
-  test('2 + 3 = 5', () => expect(operations.add(2, 3)).toBe(5));
-  test('números negativos', () => expect(operations.add(-2, -3)).toBe(-5));
-  test('zero é elemento neutro', () => expect(operations.add(7, 0)).toBe(7));
-  test('decimais', () => expect(operations.add(0.5, 0.25)).toBeCloseTo(0.75));
+  test('2 + 3 = 5', () => expect(addition(2, 3)).toBe(5));
+  test('números negativos', () => expect(addition(-2, -3)).toBe(-5));
+  test('zero é elemento neutro', () => expect(addition(7, 0)).toBe(7));
+  test('decimais', () => expect(addition(0.5, 0.25)).toBeCloseTo(0.75));
 });
 
 describe('subtraction', () => {
-  test('10 - 4 = 6', () => expect(operations.subtract(10, 4)).toBe(6));
-  test('resultado negativo', () => expect(operations.subtract(4, 10)).toBe(-6));
-  test('subtrair de si mesmo', () => expect(operations.subtract(5, 5)).toBe(0));
-  test('decimais', () => expect(operations.subtract(1.5, 0.5)).toBeCloseTo(1));
+  test('10 - 4 = 6', () => expect(subtraction(10, 4)).toBe(6));
+  test('resultado negativo', () => expect(subtraction(4, 10)).toBe(-6));
+  test('subtrair de si mesmo', () => expect(subtraction(5, 5)).toBe(0));
+  test('decimais', () => expect(subtraction(1.5, 0.5)).toBeCloseTo(1));
 });
 
 describe('multiplication', () => {
-  test('45 * 2 = 90', () => expect(operations.multiply(45, 2)).toBe(90));
-  test('multiplicar por zero', () => expect(operations.multiply(9, 0)).toBe(0));
-  test('sinais diferentes', () => expect(operations.multiply(-3, 4)).toBe(-12));
-  test('dois negativos', () => expect(operations.multiply(-3, -4)).toBe(12));
-  test('decimais', () => expect(operations.multiply(0.5, 4)).toBeCloseTo(2));
+  test('45 * 2 = 90', () => expect(multiplication(45, 2)).toBe(90));
+  test('multiplicar por zero', () => expect(multiplication(9, 0)).toBe(0));
+  test('sinais diferentes', () => expect(multiplication(-3, 4)).toBe(-12));
+  test('dois negativos', () => expect(multiplication(-3, -4)).toBe(12));
+  test('decimais', () => expect(multiplication(0.5, 4)).toBeCloseTo(2));
 });
 
 describe('division', () => {
-  test('20 / 5 = 4', () => expect(operations.divide(20, 5)).toBe(4));
-  test('resultado decimal', () => expect(operations.divide(1, 4)).toBe(0.25));
-  test('sinais diferentes', () => expect(operations.divide(-10, 2)).toBe(-5));
-  test('zero dividido por número', () => expect(operations.divide(0, 5)).toBe(0));
+  test('20 / 5 = 4', () => expect(division(20, 5)).toBe(4));
+  test('resultado decimal', () => expect(division(1, 4)).toBe(0.25));
+  test('sinais diferentes', () => expect(division(-10, 2)).toBe(-5));
+  test('zero dividido por número', () => expect(division(0, 5)).toBe(0));
   test('divisão por zero lança erro', () => {
-    expect(() => operations.divide(10, 0)).toThrow('Divisão por zero');
+    expect(() => division(10, 0)).toThrow('Divisão por zero');
   });
 });
 

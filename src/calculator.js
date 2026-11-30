@@ -15,20 +15,35 @@
  *   node src/calculator.js divide 10 2    # 5
  */
 
+// Adição
+function addition(a, b) {
+  return a + b;
+}
+
+// Subtração
+function subtraction(a, b) {
+  return a - b;
+}
+
+// Multiplicação
+function multiplication(a, b) {
+  return a * b;
+}
+
+// Divisão
+function division(a, b) {
+  if (b === 0) {
+    throw new Error('Divisão por zero não é permitida.');
+  }
+  return a / b;
+}
+
+// Mapeia os comandos da CLI para as funções
 const operations = {
-  // Adição
-  add: (a, b) => a + b,
-  // Subtração
-  subtract: (a, b) => a - b,
-  // Multiplicação
-  multiply: (a, b) => a * b,
-  // Divisão
-  divide: (a, b) => {
-    if (b === 0) {
-      throw new Error('Divisão por zero não é permitida.');
-    }
-    return a / b;
-  },
+  add: addition,
+  subtract: subtraction,
+  multiply: multiplication,
+  divide: division,
 };
 
 function usage() {
@@ -68,4 +83,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { operations };
+module.exports = { addition, subtraction, multiplication, division, operations };
