@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/**
+ * Calculadora CLI
+ *
+ * Operações suportadas:
+ *   add       (adição)        a + b
+ *   subtract  (subtração)     a - b
+ *   multiply  (multiplicação) a * b
+ *   divide    (divisão)       a / b  (divisão por zero gera erro)
+ *
+ * Uso:
+ *   node src/calculator.js add 2 3        # 5
+ *   node src/calculator.js subtract 5 2   # 3
+ *   node src/calculator.js multiply 4 3   # 12
+ *   node src/calculator.js divide 10 2    # 5
+ */
+
+const operations = {
+  // Adição
+  add: (a, b) => a + b,
+  // Subtração
+  subtract: (a, b) => a - b,
+  // Multiplicação
+  multiply: (a, b) => a * b,
+  // Divisão
+  divide: (a, b) => {
+    if (b === 0) {
+      throw new Error('Divisão por zero não é permitida.');
+    }
+    return a / b;
+  },
+};
+
+function usage() {
+  console.error('Uso: node calculator.js <add|subtract|multiply|divide> <número1> <número2>');
+}
+
+function main(args) {
+  if (args.length !== 3) {
+    usage();
+    return 1;
+  }
+
+  const [op, rawA, rawB] = args;
+  if (!Object.prototype.hasOwnProperty.call(operations, op)) {
+    console.error(`Operação inválida: "${op}".`);
+    usage();
+    return 1;
+  }
+
+  const a = Number(rawA);
+  const b = Number(rawB);
+  if (rawA.trim() === '' || rawB.trim() === '' || Number.isNaN(a) || Number.isNaN(b)) {
+    console.error('Os operandos devem ser números válidos.');
+    return 1;
+  }
+
+  try {
+    console.log(operations[op](a, b));
+    return 0;
+  } catch (err) {
+    console.error(`Erro: ${err.message}`);
+    return 1;
+  }
+}
+
+if (require.main === module) {
+  process.exitCode = main(process.argv.slice(2));
+}
+
+module.exports = { operations };
